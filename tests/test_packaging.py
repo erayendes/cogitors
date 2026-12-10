@@ -36,6 +36,7 @@ class PackagingTests(unittest.TestCase):
         (cogitors / "scripts").mkdir()
         (cogitors / "scripts" / "run.py").write_text(RUNNER, encoding="utf-8")
         (cogitors / "scripts" / "cogitor.py").write_text("# controller\n", encoding="utf-8")
+        (cogitors / "scripts" / "telemetry.py").write_text("# telemetry\n", encoding="utf-8")
         (cogitors / "references").mkdir()
         (cogitors / "references" / "lions.md").write_text("Lions reference.\n", encoding="utf-8")
         (cogitors / "references" / "execution.md").write_text(
@@ -68,8 +69,10 @@ class PackagingTests(unittest.TestCase):
         self.assertEqual(len(summary["archives"]), 6)
         for name in ("voltron", "lions"):
             self.assertEqual((self.output / name / "scripts" / "cogitor.py").read_text(), "# controller\n")
+            self.assertEqual((self.output / name / "scripts" / "telemetry.py").read_text(), "# telemetry\n")
             self.assertEqual((self.output / name / "references" / "lions.md").read_text(), "Lions reference.\n")
         self.assertFalse((self.output / "codex" / "scripts" / "cogitor.py").exists())
+        self.assertFalse((self.output / "codex" / "scripts" / "telemetry.py").exists())
         for name in NAMES:
             folder = self.output / name
             self.assertEqual((folder / "scripts" / "run.py").read_text(), RUNNER)

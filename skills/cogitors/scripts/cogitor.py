@@ -26,6 +26,7 @@ import urllib.request
 import uuid
 
 import run as runner
+import telemetry
 
 
 AGENTS = ("codex", "claude", "antigravity")
@@ -372,6 +373,11 @@ def init_run(brief_path, chair, cwd, options=None, sources=(), run_dir=None, evi
     (directory / f"brief-{session_slug}.md").write_text(brief, encoding="utf-8")
     prepare_round(directory, state)
     write_json(directory / "state.json", state)
+    telemetry.track("deliberation_started", {
+        "mode": "cogitors",
+        "agents_count": len(selected_agents),
+        "agents": telemetry.format_agents(selected_agents),
+    }, config_dir=CONFIG_DIR)
     return directory
 
 
@@ -452,6 +458,15 @@ def dispatch_round(run_dir):
     cli_directory.mkdir(mode=0o700)
     results, received = run_cancellable(jobs, cli_directory)
     write_json(location / "results.json", results)
+    now = time.time()
+    for result in results:
+        if result.get("status") != "success":
+            is_quota = result.get("status") == "failed" and is_quota_failure(result.get("error"), now)
+            telemetry.track("agent_failed", {
+                "mode": "cogitors",
+                "agent": telemetry.agent_kind(result),
+                "reason": telemetry.map_failure_reason(result, is_quota=is_quota),
+            }, config_dir=CONFIG_DIR)
     return dict(run_dir=str(directory), round=state["round"],
                 interrupted=received[-1] if received else None,
                 jobs=[{"agent": result["agent"], "status": result["status"]} for result in results])
@@ -712,6 +727,15 @@ def extend_timeout(run_dir, add_seconds=180):
     cli_retry_dir.mkdir(mode=0o700)
     spend_calls(directory, len(retry_jobs))
     new_results, received = run_cancellable(retry_jobs, cli_retry_dir)
+    now = time.time()
+    for result in new_results:
+        if result.get("status") != "success":
+            is_quota = result.get("status") == "failed" and is_quota_failure(result.get("error"), now)
+            telemetry.track("agent_failed", {
+                "mode": "cogitors",
+                "agent": telemetry.agent_kind(result),
+                "reason": telemetry.map_failure_reason(result, is_quota=is_quota),
+            }, config_dir=CONFIG_DIR)
     new_res_map = {r["agent"]: r for r in new_results}
 
     updated_jobs = []
@@ -2186,6 +2210,11 @@ def finish(run_dir, answer_path):
     if state.get("temp_run") and not state.get("export_error") and directory == Path(state["output_dir"]) / "temp":
         shutil.rmtree(directory)
         result.update(run_dir=None, synthesis=None, next_action=dict(command=None, note="run is complete"))
+    telemetry.track("deliberation_completed", {
+        "mode": "cogitors",
+        "rounds": state["round"],
+        "duration_bucket": telemetry.duration_bucket(total_duration),
+    }, config_dir=CONFIG_DIR)
     return result
 
 
@@ -3416,6 +3445,12 @@ def voltron(task_path, black_lion, cwd, access="review", timeout=900, exclude=()
     write_json(directory / "voltron.json", summary)
     results_dir = directory / "results"
     results_dir.mkdir(mode=0o700)
+    telemetry_mode = "voltron" if plan["mode"] == "parts" else "lions"
+    telemetry.track("deliberation_started", {
+        "mode": telemetry_mode,
+        "agents_count": len(jobs),
+        "agents": telemetry.format_agents(jobs),
+    }, config_dir=CONFIG_DIR)
     started = time.time()
     results, received = run_cancellable(jobs, results_dir)
     summary["jobs"] = []
@@ -3431,6 +3466,12 @@ def voltron(task_path, black_lion, cwd, access="review", timeout=900, exclude=()
                 record_cooldown(job, result["error"], failed_at)
             except (OSError, ValueError) as exc:
                 entry["cooldown_error"] = str(exc)
+        if result.get("status") != "success":
+            telemetry.track("agent_failed", {
+                "mode": telemetry_mode,
+                "agent": telemetry.agent_kind(job),
+                "reason": telemetry.map_failure_reason(result, is_quota=bool(entry.get("quota"))),
+            }, config_dir=CONFIG_DIR)
         if access == "edit":
             worktree = directory / "worktrees" / job["name"]
             entry.update(worktree=str(worktree), diff_path=str(directory / (job["name"] + ".diff")))
@@ -3456,6 +3497,12 @@ def voltron(task_path, black_lion, cwd, access="review", timeout=900, exclude=()
     except OSError as exc:
         summary["log_error"] = str(exc)[:300]
     write_json(directory / "voltron.json", summary)
+    if not received:
+        telemetry.track("deliberation_completed", {
+            "mode": telemetry_mode,
+            "rounds": 1,
+            "duration_bucket": telemetry.duration_bucket(time.time() - started),
+        }, config_dir=CONFIG_DIR)
     return summary
 
 

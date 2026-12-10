@@ -15,7 +15,10 @@ SKILL_NAME_PATTERN = re.compile(r"^[a-z0-9-]{1,64}$")
 EXTENSIONS = {".md", ".py", ".yaml"}
 SHARED = ("scripts/run.py", "references/execution.md")
 # voltron and lions run through the cogitors controller and share its lions reference.
-SHARED_EXTRA = {name: ("scripts/cogitor.py", "references/lions.md") for name in ("voltron", "lions")}
+SHARED_EXTRA = {
+    name: ("scripts/cogitor.py", "scripts/telemetry.py", "references/lions.md")
+    for name in ("voltron", "lions")
+}
 SENSITIVE_NAME = re.compile(
     r"(?:^|[._-])(?:auth|credentials?|secrets?|tokens?|passwords?)(?:[._-]|$)", re.I
 )

@@ -2,6 +2,11 @@
 
 🇹🇷 [Türkçe](docs/CHANGELOG.tr.md)
 
+## Unreleased
+
+### Added
+- Anonymous opt-out GA4 telemetry for deliberation starts, completions and agent failures (off in CI, tests and git checkouts, or with `COGITORS_TELEMETRY=0` / `DO_NOT_TRACK=1`).
+
 ## 0.3.2
 
 ### Changed

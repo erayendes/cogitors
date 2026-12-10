@@ -181,6 +181,14 @@ Which CLIs and accounts you use, and their default models, live only in your own
 
 ---
 
+## Telemetry
+
+The engine sends anonymous usage data (version, release channel, platform, mode, agent types, round count, duration bucket and error category) to Google Analytics 4. It never sends prompts, file paths, project names, account names, model responses or personal data.
+
+Telemetry is off in CI, test runs and git checkouts. Turn it off at any time with `COGITORS_TELEMETRY=0` or `DO_NOT_TRACK=1`. A random anonymous ID is stored in `~/.cogitors/telemetry.json`.
+
+---
+
 ## The Story Behind the Name
 
 **Cogitors** are ancient minds in the Dune universe that left their bodies behind and, preserved in a protective fluid, **devote thousands of years to thought**.
