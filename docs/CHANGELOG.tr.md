@@ -2,6 +2,11 @@
 
 🇬🇧 [English](../CHANGELOG.md)
 
+## 0.4.0
+
+### Yeni
+- **Anonim kullanım verisi:** Bir oturum başladığında, bittiğinde ve bir model hata verdiğinde Google Analytics'e anonim veri gönderilir. CI'da, testlerde ve cogitors kaynak koddan çalışırken gönderilmez. Kapatmak için `COGITORS_TELEMETRY=0` ya da `DO_NOT_TRACK=1` ayarlayın.
+
 ## 0.3.2
 
 ### Değişenler
