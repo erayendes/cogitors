@@ -22,7 +22,7 @@ import uuid
 GA4_MEASUREMENT_ID = "G-YKJ7MN2KX7"
 GA4_API_SECRET = "bqDmzWbtSeKNgVE-1gVlhA"
 
-APP_VERSION = "0.4.0"
+APP_VERSION = "0.4.1"
 CONFIG_DIR = None  # Defaults to ~/.cogitors dynamically; tests may set a Path.
 
 EVENT_NAME_RE = re.compile(r"^[a-z][a-z0-9_]{0,39}$")

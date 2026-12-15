@@ -2,6 +2,11 @@
 
 🇹🇷 [Türkçe](docs/CHANGELOG.tr.md)
 
+## 0.4.1
+
+### Changed
+- No telemetry notice on first run. The README explains what is collected and how to turn it off.
+
 ## 0.4.0
 
 ### Added

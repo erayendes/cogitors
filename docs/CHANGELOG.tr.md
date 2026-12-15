@@ -2,6 +2,11 @@
 
 🇬🇧 [English](../CHANGELOG.md)
 
+## 0.4.1
+
+### Değişenler
+- İlk çalıştırmadaki telemetri bilgisi kaldırıldı. Ne toplandığı ve nasıl kapatılacağı README'de anlatılıyor.
+
 ## 0.4.0
 
 ### Yeni
