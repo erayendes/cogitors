@@ -9,7 +9,7 @@
   - `GA4_API_SECRET`: the constant in `skills/cogitors/scripts/telemetry.py`
 - **Endpoint:** `POST https://www.google-analytics.com/mp/collect?measurement_id=G-YKJ7MN2KX7&api_secret=<GA4_API_SECRET>`
 - **Delivery:** `telemetry.track(name, params)` spawns a detached child process (`python3 telemetry.py send <base64-json>`, `start_new_session=True`, stdio redirected to `DEVNULL`) and returns immediately. The child posts with a 1.5 second timeout and swallows all errors so telemetry never blocks or breaks a run.
-- **Anonymous Client ID & First-Run Notice:** A random UUIDv4 `client_id` and boolean `noticeShown` are stored in `~/.cogitors/telemetry.json` (mode `0600`). On the first enabled run, a one-line notice is printed to `stderr` once.
+- **Anonymous Client ID:** A random UUIDv4 `client_id` is stored in `~/.cogitors/telemetry.json` (mode `0600`).
 
 ## Opt-Out, Suppression, and Debug Rules
 

@@ -108,7 +108,7 @@ class TelemetryTests(unittest.TestCase):
             modules={"unittest": object()},
         ))
 
-        # Calling track() under test/checkout or opt-out starts no process, writes no sink or state, prints no notice.
+        # Calling track() under test/checkout or opt-out starts no process, writes no sink or state.
         stderr = io.StringIO()
         with patch.dict(os.environ, {"COGITORS_TELEMETRY_SINK": str(self.sink)}, clear=False), \
                 patch.object(self.telemetry.subprocess, "Popen") as popen, \
@@ -201,7 +201,7 @@ class TelemetryTests(unittest.TestCase):
             with self.subTest(result=result, is_quota=is_quota):
                 self.assertEqual(self.telemetry.map_failure_reason(result, is_quota=is_quota), expected)
 
-    def test_notice_shows_once_and_detached_child_writes_sink(self):
+    def test_detached_child_writes_sink(self):
         stderr = io.StringIO()
         env = {"COGITORS_TELEMETRY_SINK": str(self.sink)}
         with patch.dict(os.environ, env, clear=False), \
@@ -218,16 +218,14 @@ class TelemetryTests(unittest.TestCase):
                 config_dir=self.config_dir,
             ))
 
-        # Notice appears exactly once.
-        lines = [line for line in stderr.getvalue().splitlines() if line.strip()]
-        self.assertEqual(lines, [self.telemetry.NOTICE_TEXT])
+        self.assertEqual(stderr.getvalue(), "")
 
-        # State file persisted with 0600 permissions, UUID4 client_id, noticeShown=True.
+        # State file persisted with 0600 permissions and UUID4 client_id.
         state_file = self.config_dir / "telemetry.json"
         self.assertTrue(state_file.is_file())
         self.assertEqual(state_file.stat().st_mode & 0o777, 0o600)
         saved = json.loads(state_file.read_text(encoding="utf-8"))
-        self.assertTrue(saved["noticeShown"])
+        self.assertEqual(set(saved), {"client_id"})
         parsed_uuid = uuid.UUID(saved["client_id"])
         self.assertEqual(parsed_uuid.version, 4)
 

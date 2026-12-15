@@ -34,12 +34,6 @@ DNT_VALUES = {"1", "true"}
 KNOWN_AGENTS = ("codex", "claude", "antigravity")
 AGENT_ALIASES = {"agy": "antigravity"}
 
-NOTICE_TEXT = (
-    "cogitors collects anonymous usage data: version, mode, agent types and error types. "
-    "It never sends prompts, paths or answers. Turn it off with COGITORS_TELEMETRY=0. "
-    "Details: https://github.com/erayendes/cogitors#telemetry"
-)
-
 _SESSION_ID = str(int(time.time()))
 
 
@@ -133,7 +127,7 @@ def state_path(config_dir=None):
 
 
 def load_or_init_state(config_dir=None):
-    """Return (client_id, should_show_notice) and persist ~/.cogitors/telemetry.json."""
+    """Return client_id and persist ~/.cogitors/telemetry.json."""
     path = state_path(config_dir)
     try:
         path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -153,12 +147,8 @@ def load_or_init_state(config_dir=None):
             if not isinstance(client_id, str) or not client_id.strip():
                 client_id = str(uuid.uuid4())
                 changed = True
-            notice_shown = data.get("noticeShown") is True
-            should_show_notice = not notice_shown
-            if should_show_notice:
-                changed = True
             if changed:
-                payload = {"client_id": client_id, "noticeShown": True}
+                payload = {"client_id": client_id}
                 fd, temp = tempfile.mkstemp(dir=path.parent)
                 try:
                     os.fchmod(fd, 0o600)
@@ -168,9 +158,9 @@ def load_or_init_state(config_dir=None):
                     os.replace(temp, path)
                 finally:
                     Path(temp).unlink(missing_ok=True)
-            return client_id, should_show_notice
+            return client_id
     except OSError:
-        return str(uuid.uuid4()), False
+        return str(uuid.uuid4())
 
 
 def agent_kind(item):
@@ -348,9 +338,7 @@ def track(name, params=None, config_dir=None):
     try:
         if not is_enabled():
             return False
-        client_id, show_notice = load_or_init_state(config_dir=config_dir)
-        if show_notice:
-            print(NOTICE_TEXT, file=sys.stderr)
+        client_id = load_or_init_state(config_dir=config_dir)
         payload = build_payload(name, params or {}, client_id=client_id)
         if is_debug():
             send_payload(payload, debug=True)
