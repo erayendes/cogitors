@@ -125,7 +125,8 @@ class PackagingTests(unittest.TestCase):
 
     def test_invalid_skill_frontmatter_leaves_no_output(self):
         skill = self.source / "skills" / "codex" / "SKILL.md"
-        for contents in ("No frontmatter\n", "---\nname: wrong\n---\n", "---\nname: codex\n"):
+        for contents in ("No frontmatter\n", "---\nname: wrong\n---\n", "---\nname: codex\n",
+                         "---\nname: codex\ndescription: Use when asked: run it\n---\n"):
             with self.subTest(contents=contents):
                 skill.write_text(contents, encoding="utf-8")
                 self.assert_rejected()

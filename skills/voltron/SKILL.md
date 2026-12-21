@@ -1,6 +1,6 @@
 ---
 name: voltron
-description: Use when the user invokes /voltron or asks to form Voltron to build parts in parallel and join them. Also weigh it on every incoming task: when the job is big or splits into two or more independent parts with separate files and checkable deliverables, propose forming Voltron with a one-line reason and the lion plan, and ask first; never start it unasked. For one task seen from several views use lions. For a deliberation use cogitors.
+description: "Use when the user invokes /voltron or asks to form Voltron to build parts in parallel and join them. Also weigh it on every incoming task: when the job is big or splits into two or more independent parts with separate files and checkable deliverables, propose forming Voltron with a one-line reason and the lion plan, and ask first; never start it unasked. For one task seen from several views use lions. For a deliberation use cogitors."
 ---
 
 # Voltron
