@@ -71,6 +71,8 @@ def validate_skill(name, files):
     descriptions = [line[12:].strip() for line in frontmatter if line.startswith("description:")]
     if not descriptions or not descriptions[0]:
         raise ValueError("{} frontmatter needs a description".format(name))
+    if descriptions[0][0] not in "\"'" and (": " in descriptions[0] or " #" in descriptions[0]):
+        raise ValueError("{} description holds ': ' or ' #', so it must be quoted".format(name))
     if len(descriptions[0]) > 1024:
         raise ValueError("{} description must be <= 1024 characters".format(name))
 

@@ -1,6 +1,6 @@
 ---
 name: lions
-description: Use when the user invokes /lions or asks every other model and account to do the same task separately, each from its own view. Also weigh it on every incoming task: when a mistake would be costly (security, payments, data migration, pre-release, a large or risky change), propose sending lions with a one-line reason and the lion plan, and ask first; never start it unasked. For splitting a job into parts use voltron. For a deliberation use cogitors.
+description: "Use when the user invokes /lions or asks every other model and account to do the same task separately, each from its own view. Also weigh it on every incoming task: when a mistake would be costly (security, payments, data migration, pre-release, a large or risky change), propose sending lions with a one-line reason and the lion plan, and ask first; never start it unasked. For splitting a job into parts use voltron. For a deliberation use cogitors."
 ---
 
 # Lions
