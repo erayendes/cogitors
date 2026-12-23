@@ -1,6 +1,9 @@
 {
   "name": "cogitors",
   "version": "0.4.1",
+  "scripts": {
+    "set-version": "node scripts/set-version.mjs"
+  },
   "description": "Codex, Claude and Antigravity deliberate over five rounds and synthesize one reasoned decision.",
   "keywords": ["ai", "agents", "agent-skills", "codex", "claude", "antigravity", "deliberation", "code-review"],
   "homepage": "https://github.com/erayendes/cogitors#readme",
