@@ -2,7 +2,7 @@
 
 🇹🇷 [Türkçe](docs/CHANGELOG.tr.md)
 
-## Unreleased
+## 0.4.2
 
 ### Fixed
 - `npx skills add erayendes/cogitors` installs all six skills again. The `voltron` and `lions` descriptions had an unquoted `: `, so skill installers could not read them and left both out. `scripts/package_skills.py` now rejects such a description.

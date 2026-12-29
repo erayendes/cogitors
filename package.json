@@ -1,6 +1,6 @@
 {
   "name": "cogitors",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "scripts": {
     "set-version": "node scripts/set-version.mjs"
   },
