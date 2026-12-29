@@ -2,10 +2,13 @@
 
 🇬🇧 [English](../CHANGELOG.md)
 
-## Yayımlanmamış
+## 0.4.2
 
 ### Düzeltilenler
 - `npx skills add erayendes/cogitors` yine altı skill'in hepsini kuruyor. `voltron` ve `lions` açıklamalarındaki `: ` tırnak içinde değildi. Skill kurulum araçları bu açıklamaları okuyamadığı için iki skill kurulmuyordu. `scripts/package_skills.py` artık böyle bir açıklamayı reddediyor.
+
+### Değişenler
+- `/voltron` ve `/lions`, düzeltmeyi ya da ek soruyu işi yapan aslana aynı oturumda geri gönderir. Aslan işi hatırladığı için baştan başlamaz.
 
 ## 0.4.1
 

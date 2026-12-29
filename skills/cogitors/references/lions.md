@@ -76,6 +76,14 @@ Each job's `result_path` holds its `response`; a failed job's `status` (`failed`
 
 Within the approved scope and ceiling, choose or change each lion's tier, model and effort per step without asking again. Reassign work without asking, and only after a definite `quota` error. Refresh quota and plan a dispatch for the failed work with another capable lion, following the order above. In `same` mode, use a replacement from the same family if one is available. Name the replacement and why in its dispatch line. Leave timeouts, unknown outcomes and other failures as they are, and keep successful results.
 
+Send a correction or a follow-up question back to the lion that did the work, in its own session, so it does not read the context again. Do this only for a lion that succeeded, within the approved scope; it counts toward the call ceiling. Take `session_id` from the file at `result_path` and run the lion's CLI in the background with the same account (`CODEX_HOME` or `CLAUDE_CONFIG_DIR`), directory (for `edit`, the same subdirectory of its `worktree`), model, effort and access flags as before:
+
+- Codex: `codex exec --skip-git-repo-check --sandbox read-only|workspace-write --json resume SESSION_ID -`, with the prompt on stdin.
+- Claude: `claude -p --permission-mode plan|acceptEdits --output-format json --resume SESSION_ID`, with the prompt on stdin.
+- Antigravity: `agy --mode plan|accept-edits --sandbox --output-format json --conversation SESSION_ID -p PROMPT`.
+
+Never use `--last` or `--continue`. The engine does not see this call: for `edit`, do it before applying the lion's diff, then take the diff again with `git -C WORKTREE add -A` and `git -C WORKTREE diff --cached --binary BASE > DIFF_PATH` (`base` is in the run's JSON) and check the changed paths against `owns` yourself. Start a new lion with a full brief instead when there is no `session_id`, the worktree is gone or the lion is out of quota. An independent review of the work never goes back to the lion that built it.
+
 Ask again for new parts or paths, changes to `outside_owns`, anything outward-facing, a separately billed API or a higher call ceiling.
 
 Stay the manager. Report a change to your own effort only if the host confirms it. If the Black Lion runs out, let running lions finish and keep their results. Pause new dispatches, conflict resolution and `git apply` assigned to the Black Lion until it is back. A session cannot move to another account: to hand the work over, commit local work in progress first and give the new agent the same brief and what was done.
