@@ -3,6 +3,9 @@
 # npm publishes through trusted publishing (OIDC), so no token or one-time code
 # is needed. npmjs.com trusts this repository and this file name: renaming this
 # file means updating the trusted publisher on npm too.
+# Order: the owner approves the version, the tag goes on its release branch, and
+# once npm serves the version that branch is merged into main with a merge commit
+# (not a squash), so the tag stays in main's history.
 name: Publish
 
 on:
